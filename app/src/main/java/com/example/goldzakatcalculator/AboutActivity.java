@@ -14,6 +14,7 @@ public class AboutActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle("About Page");
             toolbar.getNavigationIcon().setColorFilter(
                     getResources().getColor(R.color.white),
                     android.graphics.PorterDuff.Mode.SRC_ATOP

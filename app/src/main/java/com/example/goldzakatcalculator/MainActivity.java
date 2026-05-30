@@ -37,11 +37,11 @@ public class MainActivity extends AppCompatActivity {
 
         rgGoldType.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbKeep) {
-                rbKeep.setBackgroundResource(R.drawable.radio_selected_bg);
-                rbWear.setBackgroundResource(R.drawable.radio_unselected_bg);
+                rbKeep.setTextColor(getResources().getColor(R.color.text_dark));
+                rbWear.setTextColor(getResources().getColor(R.color.text_gray));
             } else {
-                rbWear.setBackgroundResource(R.drawable.radio_selected_bg);
-                rbKeep.setBackgroundResource(R.drawable.radio_unselected_bg);
+                rbWear.setTextColor(getResources().getColor(R.color.text_dark));
+                rbKeep.setTextColor(getResources().getColor(R.color.text_gray));
             }
         });
 
@@ -54,27 +54,32 @@ public class MainActivity extends AppCompatActivity {
         String valueStr = etGoldValue.getText().toString().trim();
 
         if (weightStr.isEmpty()) {
-            etWeight.setError("⚠️ Gold weight is required! Please enter weight in gram.");
+            etWeight.setError("⚠️ Gold weight is required. Please enter weight in gram.");
             etWeight.requestFocus();
             return;
         }
 
         double weight = Double.parseDouble(weightStr);
         if (weight <= 0) {
-            etWeight.setError("⚠️ Weight must be more than 0 gram!");
+            etWeight.setError("⚠️ Weight must be more than 0 gram");
             etWeight.requestFocus();
             return;
         }
 
+        if (rgGoldType.getCheckedRadioButtonId() == -1) {
+            Toast.makeText(this, "⚠️ Please select type of gold", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         if (valueStr.isEmpty()) {
-            etGoldValue.setError("⚠️ Gold value is required! Please enter current gold price per gram.");
+            etGoldValue.setError("⚠️ Gold value is required. Please enter current gold price per gram.");
             etGoldValue.requestFocus();
             return;
         }
 
         double valuePerGram = Double.parseDouble(valueStr);
         if (valuePerGram <= 0) {
-            etGoldValue.setError("⚠️ Gold value must be more than RM 0!");
+            etGoldValue.setError("⚠️ Gold value must be more than RM 0");
             etGoldValue.requestFocus();
             return;
         }
@@ -90,11 +95,6 @@ public class MainActivity extends AppCompatActivity {
         tvZakatPayable.setText(String.format("RM %.2f", zakatPayable));
         tvTotalZakat.setText(String.format("RM %.2f", totalZakat));
 
-        if (rgGoldType.getCheckedRadioButtonId() == -1) {
-            Toast.makeText(this, "⚠️ Please select type of gold!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
         if (zakatableWeight <= 0) {
             new androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle("ℹ️ Below Nisab")
@@ -104,7 +104,7 @@ public class MainActivity extends AppCompatActivity {
         } else {
             new androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle("✅ Calculation Complete")
-                    .setMessage("Zakat has been calculated successfully!\n\nPlease refer to the result below.")
+                    .setMessage("Zakat has been calculated successfully\n\nPlease refer to the result below.")
                     .setPositiveButton("OK", null)
                     .show();
         }
@@ -114,12 +114,12 @@ public class MainActivity extends AppCompatActivity {
         etWeight.setText("");
         etGoldValue.setText("");
         rgGoldType.clearCheck();
-        rbKeep.setBackgroundResource(R.drawable.radio_unselected_bg);
-        rbWear.setBackgroundResource(R.drawable.radio_unselected_bg);
+        rbKeep.setTextColor(getResources().getColor(R.color.text_dark));
+        rbWear.setTextColor(getResources().getColor(R.color.text_dark));
         tvTotalValue.setText("RM 0.00");
         tvZakatPayable.setText("RM 0.00");
         tvTotalZakat.setText("RM 0.00");
-        Toast.makeText(this, "🔄 Form has been reset!", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "🔄 Form has been reset", Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -134,7 +134,7 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.menuShare) {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_TEXT, "Check out Gold Zakat Calculator!");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, "Check out Gold Zakat Calculator https://github.com/daniafatihah11/GoldZakatCalculator");
             startActivity(Intent.createChooser(shareIntent, "Share via"));
             return true;
         } else if (id == R.id.menuAbout) {

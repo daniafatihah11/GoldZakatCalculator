@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/dark_green"
-            android:title="About"
+            android:title="About Page"
             app:titleTextColor="@color/white" />
 
         <!-- LOGO AREA -->
@@ -207,7 +207,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"/>
                         <TextView
-                            android:text="ICT602 - Mobile Technology"
+                            android:text="ICT602 - Mobile Technology and Development"
                             android:textColor="@color/text_dark"
                             android:textStyle="bold"
                             android:textSize="13sp"
@@ -291,7 +291,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:autoLink="web"
-                        android:text="https://github.com/yourusername"
+                        android:text="https://github.com/daniafatihah11/GoldZakatCalculator"
                         android:textColor="@color/dark_brown" />
                 </LinearLayout>
             </LinearLayout>
